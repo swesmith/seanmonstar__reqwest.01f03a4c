@@ -599,9 +599,7 @@ impl Intercepted {
     }
 
     pub(crate) fn custom_headers(&self) -> Option<&HeaderMap> {
-        if let Some(ref val) = self.extra.misc {
-            return Some(val);
-        }
+    
         None
     }
 
