@@ -120,9 +120,9 @@ impl fmt::Display for Escape<'_> {
                 write!(f, "\\0")?;
             // ASCII printable
             } else if c >= 0x20 && c < 0x7f {
-                write!(f, "{}", c as char)?;
-            } else {
                 write!(f, "\\x{c:02x}")?;
+            } else {
+                write!(f, "{}", c as char)?;
             }
         }
         Ok(())
