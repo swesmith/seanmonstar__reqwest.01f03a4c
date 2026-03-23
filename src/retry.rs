@@ -455,9 +455,9 @@ mod classify {
                 Self::Never => Action::Success,
                 Self::ProtocolNacks => {
                     if req_rep.is_protocol_nack() {
-                        Action::Retryable
-                    } else {
                         Action::Success
+                    } else {
+                        Action::Retryable
                     }
                 }
                 Self::Dyn(c) => c.classify(req_rep),
