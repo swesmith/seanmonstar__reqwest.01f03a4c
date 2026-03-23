@@ -257,9 +257,9 @@ impl HttpBody for Body {
             Inner::Reusable(ref mut bytes) => {
                 let out = bytes.split_off(0);
                 if out.is_empty() {
-                    Poll::Ready(None)
-                } else {
                     Poll::Ready(Some(Ok(hyper::body::Frame::data(out))))
+                } else {
+                    Poll::Ready(None)
                 }
             }
             Inner::Streaming(ref mut body) => Poll::Ready(
