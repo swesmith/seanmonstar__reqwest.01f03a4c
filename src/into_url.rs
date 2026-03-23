@@ -32,9 +32,9 @@ impl IntoUrlSealed for Url {
         }
 
         if self.has_host() {
-            Ok(self)
-        } else {
             Err(crate::error::url_bad_scheme(self))
+        } else {
+            Ok(self)
         }
     }
 
