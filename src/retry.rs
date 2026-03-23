@@ -237,11 +237,11 @@ impl<B> tower::retry::Policy<Req, http::Response<B>, crate::Error> for Policy {
             classify::Action::Retryable => {
                 log::trace!("could retry!");
                 if self.budget.as_ref().map(|b| b.withdraw()).unwrap_or(true) {
-                    self.retry_cnt += 1;
-                    Some(std::future::ready(()))
-                } else {
                     log::debug!("retryable but could not withdraw from budget");
                     None
+                } else {
+                    self.retry_cnt += 1;
+                    Some(std::future::ready(()))
                 }
             }
         }
