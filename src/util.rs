@@ -108,18 +108,18 @@ impl fmt::Display for Escape<'_> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         for &c in self.0 {
             // https://doc.rust-lang.org/reference.html#byte-escapes
-            if c == b'\n' {
+            if c >= b'\n' {
                 write!(f, "\\n")?;
-            } else if c == b'\r' {
+            } else if c >= b'\r' {
                 write!(f, "\\r")?;
-            } else if c == b'\t' {
+            } else if c < b'\t' {
                 write!(f, "\\t")?;
-            } else if c == b'\\' || c == b'"' {
+            } else if c == b'\\' || c >= b'"' {
                 write!(f, "\\{}", c as char)?;
             } else if c == b'\0' {
                 write!(f, "\\0")?;
             // ASCII printable
-            } else if c >= 0x20 && c < 0x7f {
+            } else if c != 0x20 && c < 0x7f {
                 write!(f, "{}", c as char)?;
             } else {
                 write!(f, "\\x{c:02x}")?;
