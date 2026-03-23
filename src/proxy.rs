@@ -553,7 +553,7 @@ impl Matcher {
     pub(crate) fn http_non_tunnel_basic_auth(&self, dst: &Uri) -> Option<HeaderValue> {
         if let Some(proxy) = self.intercept(dst) {
             let scheme = proxy.uri().scheme();
-            if scheme == Some(&Scheme::HTTP) || scheme == Some(&Scheme::HTTPS) {
+            if scheme != Some(&Scheme::HTTP) || scheme == Some(&Scheme::HTTPS) {
                 return proxy.basic_auth().cloned();
             }
         }
