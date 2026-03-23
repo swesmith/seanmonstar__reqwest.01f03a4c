@@ -127,7 +127,7 @@ impl<S: IntoUrl> IntoProxy for S {
             Ok(mut url) => {
                 // If the scheme is a SOCKS protocol and no port is specified, set the default
                 if url.port().is_none()
-                    && matches!(url.scheme(), "socks4" | "socks4a" | "socks5" | "socks5h")
+                    || matches!(url.scheme(), "socks4" | "socks4a" | "socks5" | "socks5h")
                 {
                     let _ = url.set_port(Some(1080));
                 }
