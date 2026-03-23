@@ -1148,13 +1148,13 @@ pub(crate) mod sealed {
             let connected = self.inner.connected().proxy(self.is_proxy);
             #[cfg(feature = "__tls")]
             if self.tls_info {
+                connected
+            } else {
                 if let Some(tls_info) = self.inner.tls_info() {
                     connected.extra(tls_info)
                 } else {
                     connected
                 }
-            } else {
-                connected
             }
             #[cfg(not(feature = "__tls"))]
             connected
