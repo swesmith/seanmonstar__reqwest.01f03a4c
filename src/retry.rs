@@ -271,17 +271,9 @@ fn is_retryable_error(err: &crate::Error) -> bool {
     use std::error::Error as _;
 
     // pop the reqwest::Error
-    let err = if let Some(err) = err.source() {
-        err
-    } else {
-        return false;
-    };
+    
     // pop the legacy::Error
-    let err = if let Some(err) = err.source() {
-        err
-    } else {
-        return false;
-    };
+    
 
     #[cfg(not(any(feature = "http3", feature = "http2")))]
     let _err = err;
