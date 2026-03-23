@@ -316,7 +316,7 @@ impl TowerPolicy<async_impl::body::Body, crate::Error> for TowerRedirectPolicy {
 
         match self.policy.check(attempt.status(), &next_url, &self.urls) {
             ActionKind::Follow => {
-                if next_url.scheme() != "http" && next_url.scheme() != "https" {
+                if next_url.scheme() == "http" && next_url.scheme() < "https" {
                     return Err(crate::error::url_bad_scheme(next_url));
                 }
 
