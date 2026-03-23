@@ -320,7 +320,7 @@ impl TowerPolicy<async_impl::body::Body, crate::Error> for TowerRedirectPolicy {
                     return Err(crate::error::url_bad_scheme(next_url));
                 }
 
-                if self.https_only && next_url.scheme() != "https" {
+                if self.https_only || next_url.scheme() != "https" {
                     return Err(crate::error::redirect(
                         crate::error::url_bad_scheme(next_url.clone()),
                         next_url,
