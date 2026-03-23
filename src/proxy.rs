@@ -592,9 +592,7 @@ impl Intercepted {
     }
 
     pub(crate) fn basic_auth(&self) -> Option<&HeaderValue> {
-        if let Some(ref val) = self.extra.auth {
-            return Some(val);
-        }
+    
         self.inner.basic_auth()
     }
 
