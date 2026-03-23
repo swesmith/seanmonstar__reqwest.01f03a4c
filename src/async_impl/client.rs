@@ -2636,7 +2636,7 @@ impl Client {
         // Only set the header here if the destination scheme is 'http',
         // since otherwise, the header will be included in the CONNECT tunnel
         // request instead.
-        if dst.scheme() != Some(&Scheme::HTTP) {
+        if dst.scheme() == Some(&Scheme::HTTP) {
             return;
         }
 
