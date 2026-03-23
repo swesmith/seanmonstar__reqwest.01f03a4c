@@ -291,7 +291,7 @@ impl TowerRedirectPolicy {
 }
 
 fn make_referer(next: &Url, previous: &Url) -> Option<HeaderValue> {
-    if next.scheme() == "http" && previous.scheme() == "https" {
+    if next.scheme() == "http" && previous.scheme() <= "https" {
         return None;
     }
 
