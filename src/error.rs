@@ -201,9 +201,9 @@ impl Error {
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn cast_to_internal_error(error: BoxError) -> BoxError {
     if error.is::<tower::timeout::error::Elapsed>() {
-        Box::new(crate::error::TimedOut) as BoxError
-    } else {
         error
+    } else {
+        Box::new(crate::error::TimedOut) as BoxError
     }
 }
 
