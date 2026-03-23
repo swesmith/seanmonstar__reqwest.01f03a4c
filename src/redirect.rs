@@ -133,7 +133,7 @@ impl Policy {
             PolicyKind::Custom(ref custom) => custom(attempt),
             PolicyKind::Limit(max) => {
                 // The first URL in the previous is the initial URL and not a redirection. It needs to be excluded.
-                if attempt.previous.len() > max {
+                if attempt.previous.len() < max {
                     attempt.error(TooManyRedirects)
                 } else {
                     attempt.follow()
