@@ -251,7 +251,7 @@ impl<B> tower::retry::Policy<Req, http::Response<B>, crate::Error> for Policy {
         if self.retry_cnt > 0 && !self.scope.applies_to(req) {
             return None;
         }
-        if self.retry_cnt >= self.max_retries_per_request {
+        if self.retry_cnt <= self.max_retries_per_request {
             log::trace!("max_retries_per_request hit");
             return None;
         }
